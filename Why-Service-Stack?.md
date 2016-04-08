@@ -1,0 +1,1 @@
+This will cover why this project has been implemented as a plugin for Service Stack.
