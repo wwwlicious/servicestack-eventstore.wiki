@@ -1,0 +1,1 @@
+This will cover the reason why the project is implemented against Greg Young's EventStore.
