@@ -1,0 +1,1 @@
+This will cover the use case of event-sourcing.
