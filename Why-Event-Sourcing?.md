@@ -18,9 +18,17 @@ When we start to develop a non-event-sourced system we often find that we are pu
 
 Event Sourcing, while by no means a panacea, allows us to avoid this kind of premature modelling by delaying the creation of the schema of the data that users will see until the [last responsible moment](http://www.ben-morris.com/lean-developments-last-responsible-moment-should-address-uncertainty-not-justify-procrastination/). Rather, event sourcing focuses on modelling state changes at a much more granular level, that is, at the level of individual events. The model of the data that can be presented to the user (the schema) i.e. the **read model** can be developed separately from the modelling events which mutate the state i.e. the **write model**.
 
-You might be thinking that we have gotten into the territory of [Command Query Responsibility Segregation](https://lostechies.com/gabrielschenker/2015/04/07/cqrs-revisited/) and you would be right. CQRS and Event Sourcing 
+As you will see the next section, because events are the first-class citizens of an event sourced system, we can provide a stateful view of the system based on frequently changing requirements and not the pay the price of having built the system around one (most likely only temporary) view of the data.
+
+You might be thinking that we have gotten into the territory of [Command Query Responsibility Segregation](https://lostechies.com/gabrielschenker/2015/04/07/cqrs-revisited/) and you would be right! CQRS and Event Sourcing work readily together in building a system where the read model and the write model are designed and developed separately.
 
 ### Loss of Data ###
+
+One of the consequences of committing to a schema into which the state of the data must be projected, is that the system, by necessity, suffers a massive and _on-going_ loss of data. This loss is two-fold:
+
+* **Data that does not fit the schema**. Most systems are capable of capturing much more _types_ of data than are in fact captured. If we have a fixed database schema we tend to throw away data that does not fit that schema. For example, if we are running a system that integrates with sensors on a gas pipeline our schema may just include data on leaks and corrosion. If the sensors additionally report on contamination we may just discard that data until the point at which the business starts asking for that data and we update our database schema accordingly. The problem is that we shall probably only be able to provide readings from the point at which a new software update was rolled out - but not before that. 
+* **The facts that have led to the current state**
+ 
 ### Two-Phase Commit ###
 
 
