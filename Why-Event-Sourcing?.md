@@ -6,11 +6,13 @@ The **why** of event sourcing is perhaps harder to grasp insofar as it marks a d
 
 With the greater proportion of new LOB applications still being modelled in the 'traditional' state-first way, event sourcing has still to make the kind of landfall on the experience of most developers as Object Oriented Programming did in the mid-90's. That being said, the huge potential benefits of event sourcing warrant consideration for any software team faced with developing a new non-trivial system or refactoring such an existing system.
 
-It might be helpful in understanding the potential advantages of event sourcing by looking at the disadvantages that software teams encounter with systems built in state-first way. 
+It might be helpful in understanding the potential advantages of event sourcing by looking at the disadvantages that software teams encounter with systems built in the state-first way. 
 
 ### Premature Modelling ###
 
-When we start to develop a system according to the requirements of a data store, such as relational database, then we are required to create a model of the state
+When we start to develop a non-event-sourced system we often find that we are pushed to _prematurely_ model the state of the system in our database schema. In the early stages of development we do not - as yet - have a clear understanding of what data the users will find useful and/or important once the system has gone will live. And yet, we usually find that we need to commit to some form of fixed schema earlier rather than later in the project, changes to which become ever more expensive in terms of rework. 
+
+[Domain-Driven Design](http://www.amazon.co.uk/Domain-driven-Design-Tackling-Complexity-Software/dp/0321125215) has led many developers to rethink their approach to the relationship between software and the data that it works with. But even with DDD we find that we must commit at some point to a model of the data that does not represent 
 ### Loss of Data ###
 ### Two-Phase Commit ###
 
