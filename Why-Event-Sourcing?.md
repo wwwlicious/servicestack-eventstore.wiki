@@ -6,7 +6,7 @@
 
 * [Introduction](https://github.com/MacLeanElectrical/servicestack-eventstore/wiki/Why-Event-Sourcing%3F#introduction)
 * [Premature Data Modelling](https://github.com/MacLeanElectrical/servicestack-eventstore/wiki/Why-Event-Sourcing%3F#premature-data-modelling)
-* [Loss of Data](https://github.com/MacLeanElectrical/servicestack-eventstore/wiki/Why-Event-Sourcing%3F#loss-of-data)
+* [Loss of Data in Non-Event-Sourced Systems](https://github.com/MacLeanElectrical/servicestack-eventstore/wiki/Why-Event-Sourcing%3F#loss-of-data-in-non-event-sourced-systems)
 * [Two-Phase Commit](https://github.com/MacLeanElectrical/servicestack-eventstore/wiki/Why-Event-Sourcing%3F#two-phase-commit)
 
 ### Introduction ###
@@ -50,4 +50,3 @@ One of the consequences of committing to a schema into which the state of the da
    With event sourcing, the state-mutating events that brought about the current state of the system are preserved, meaning that we can effectively replay the history of a certain business entity - like a bank account - and get the state of that entity at a certain period in time. Further, we can create read models that show the state of the system at a certain point in the past.
 
 ### Two-Phase Commit ###
-
