@@ -5,7 +5,7 @@
 ## Contents ##
 
 * [Introduction](https://github.com/MacLeanElectrical/servicestack-eventstore/wiki/Why-Event-Sourcing%3F#introduction)
-* [Premature Modelling](https://github.com/MacLeanElectrical/servicestack-eventstore/wiki/Why-Event-Sourcing%3F#premature-modelling)
+* [Premature Data Modelling](https://github.com/MacLeanElectrical/servicestack-eventstore/wiki/Why-Event-Sourcing%3F#premature-data-modelling)
 * [Loss of Data](https://github.com/MacLeanElectrical/servicestack-eventstore/wiki/Why-Event-Sourcing%3F#loss-of-data)
 * [Two-Phase Commit](https://github.com/MacLeanElectrical/servicestack-eventstore/wiki/Why-Event-Sourcing%3F#two-phase-commit)
 
