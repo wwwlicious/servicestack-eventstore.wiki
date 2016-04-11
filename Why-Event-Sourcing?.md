@@ -38,9 +38,12 @@ You might be thinking that we have gotten into the territory of [Command Query R
 One of the consequences of committing to a schema into which the state of the data must be projected, is that the system, by necessity, suffers a massive and _on-going_ loss of data. This loss is two-fold:
 
 * **Data that does not fit the schema**. Most systems are capable of capturing much more _types_ of data than are in fact captured. If we have a fixed database schema we tend to throw away data that does not fit that schema. For example, if we are running a system that integrates with sensors on a gas pipeline our schema may just include data on leaks and corrosion. If the sensors additionally report on contamination we may just discard that data - until the point at which the business starts asking for that data and we update our database schema accordingly. The problem is that we shall  only be able to provide readings from the point at which a new software update was rolled out onwards - but not the relevant data that was emitted before the update. 
-* **The facts that have led to the current state**. With the notable exception of financial systems, non-event-sourced systems tend to store only the current snapshot of the system data. 
+* **The facts that have led to the current state**. With the notable exception of financial systems, non-event-sourced systems tend to store only the **current snapshot** of the system data. The state-mutating events that brought about the current state are effectively discarded in favour of a record that represents the accumulation of these events. As previously mentioned, we can understand current state as a transformation on events, a **projection**. In the case of the balance of a bank account, we can understand that the current balance is the result of events that successively credited or debited the balance:
 
 ![State](https://github.com/MacLeanElectrical/servicestack-eventstore/blob/master/assets/state.png)
  
+Of course, in banking it would be unthinkable that these events would be discarded for the same reasons that [accountants don't use erasers](https://blogs.msdn.microsoft.com/pathelland/2007/06/14/accountants-dont-use-erasers/). However, outside of financial systems, the events that brought about the current state tend to be thrown away. 
+
+What this means, however, is that we lose the ability to use those events to project the data in a different way in the future. If a user asks us for a new type of report then we 
 ### Two-Phase Commit ###
 
