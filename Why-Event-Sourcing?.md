@@ -39,6 +39,8 @@ One of the consequences of committing to a schema into which the state of the da
 
 * **Data that does not fit the schema**. Most systems are capable of capturing much more _types_ of data than are in fact captured. If we have a fixed database schema we tend to throw away data that does not fit that schema. For example, if we are running a system that integrates with sensors on a gas pipeline our schema may just include data on leaks and corrosion. If the sensors additionally report on contamination we may just discard that data - until the point at which the business starts asking for that data and we update our database schema accordingly. The problem is that we shall  only be able to provide readings from the point at which a new software update was rolled out onwards - but not the relevant data that was emitted before the update. 
 * **The facts that have led to the current state**. With the notable exception of financial systems, non-event-sourced systems tend to store only the current snapshot of the system data. 
+
+![State](https://github.com/MacLeanElectrical/servicestack-eventstore/blob/master/assets/state.png)
  
 ### Two-Phase Commit ###
 
