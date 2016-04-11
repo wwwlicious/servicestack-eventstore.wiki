@@ -6,13 +6,18 @@ The **why** of event sourcing is perhaps harder to grasp insofar as it marks a d
 
 With the greater proportion of new LOB applications still being modelled in the 'traditional' state-first way, event sourcing has still to make the kind of landfall on the experience of most developers as Object Oriented Programming did in the mid-90's. That being said, the huge potential benefits of event sourcing warrant consideration for any software team faced with developing a new non-trivial system or refactoring such an existing system.
 
+It should also be emphasised that adopting event sourcing is by no means a trivial endeavour, and the stakeholders in the development or refactoring of a system where event sourcing is being considering need to be aware of the inevitable trade-off's associated with event sourcing.
+
 It might be helpful in understanding the potential advantages of event sourcing by looking at the disadvantages that software teams encounter with systems built in the state-first way. 
 
 ### Premature Modelling ###
 
 When we start to develop a non-event-sourced system we often find that we are pushed to _prematurely_ model the state of the system in our database schema. In the early stages of development we do not - as yet - have a clear understanding of what data the users will find useful and/or important once the system has gone will live. And yet, we usually find that we need to commit to some form of fixed schema earlier rather than later in the project, changes to which become ever more expensive in terms of rework. 
 
-[Domain-Driven Design](http://www.amazon.co.uk/Domain-driven-Design-Tackling-Complexity-Software/dp/0321125215) has led many developers to rethink their approach to the relationship between software and the data that it works with. But even with DDD we find that we must commit at some point to a model of the data that does not represent 
+[Domain-Driven Design](http://www.amazon.co.uk/Domain-driven-Design-Tackling-Complexity-Software/dp/0321125215) has led many developers to rethink their approach to the relationship between software and the data that it works with. Over the last 15 years we have seen a greater move towards a Model-First approach over a Data-First approach. But even with DDD we find that we must commit **at some point** to a database schema that does not best represent what users _will_ find most important or useful once they start working with it.
+
+Event Sourcing, while certainly not being a panacea, allows us to avoid this kind of premature modelling by delaying the schema of the data that users will see until the [last responsible moment](http://www.ben-morris.com/lean-developments-last-responsible-moment-should-address-uncertainty-not-justify-procrastination/). Instead, event sourcing focuses on modelling state changes at a much more granular level, that is, of individual events. The sc
+
 ### Loss of Data ###
 ### Two-Phase Commit ###
 
