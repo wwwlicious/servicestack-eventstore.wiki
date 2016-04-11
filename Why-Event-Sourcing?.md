@@ -33,7 +33,7 @@ As you will see the next section, because events are the first-class citizens of
 
 You might be thinking that we have gotten into the territory of [Command Query Responsibility Segregation](https://lostechies.com/gabrielschenker/2015/04/07/cqrs-revisited/) and you would be right! CQRS and Event Sourcing work readily together in building a system where the read model and the write model are designed and developed separately.
 
-### Loss of Data ###
+### Loss of Data in Non-Event-Sourced Systems ###
 
 One of the consequences of committing to a schema into which the state of the data must be projected, is that the system, by necessity, suffers a massive and _on-going_ loss of data. This loss is two-fold:
 
