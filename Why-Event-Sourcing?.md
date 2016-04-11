@@ -1,6 +1,6 @@
-## The TLDR ##
+## The tl;dr ##
 
-Pending 
+> While subject to the same trade-offs involved in the adoption of any new model or tool, event sourcing can help us avoid the pitfalls of prematurely modelling the state of a software system by, instead, focusing on the events that mutate that state. By capturing these domain events we gain the flexibility to transform data into meaningful read models in response to current and future needs. 
 
 ## Contents ##
 
