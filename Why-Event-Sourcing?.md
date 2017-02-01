@@ -33,7 +33,7 @@ Event Sourcing, while by no means a panacea, allows us to avoid this kind of pre
 
 As you will see the next section, because events are the first-class citizens of an event sourced system, we can provide a stateful view of the system based on frequently changing requirements and not the pay the price of having built the system around one (most likely only temporary) view of the data.
 
-You might be thinking that we have gotten into the territory of [Command Query Responsibility Segregation](https://lostechies.com/gabrielschenker/2015/04/07/cqrs-revisited/) and you would be right! CQRS and Event Sourcing work readily together in building a system where the read model and the write model are designed and developed separately.
+You might be thinking that we have gotten into the territory of [Command Query Responsibility Segregation](https://lostechies.com/gabrielschenker/2015/04/07/cqrs-revisited/) and you would not be wrong. CQRS and Event Sourcing work readily together in building a system where the read model and the write model can be designed and developed separately.
 
 ### Loss of Data in Non-Event-Sourced Systems ###
 
