@@ -19,13 +19,15 @@ With the greater proportion of new LOB applications still being modelled in the 
 
 It should also be emphasised that adopting event sourcing is by no means a trivial endeavour, and the stakeholders in the development or refactoring of a system where event sourcing is being considering should be aware of the inevitable trade-offs associated with it.
 
-It might be helpful in understanding the potential advantages of event sourcing by looking at the _disadvantages _that software teams encounter with systems built in the state-first way. 
+It might be helpful in understanding the potential advantages of event sourcing by looking at the _disadvantages_ that software teams encounter with systems built in the state-first way. 
 
 ### Premature Data Modelling ###
 
 When we start to develop a non-event-sourced system we often find that we are pushed to _prematurely_ model the state of the system in our database schema. In the early stages of development we do not - as yet - have a clear understanding of what data the users will find useful and/or important once the system has gone will live. And yet, we usually find that we need to commit to some form of fixed schema earlier rather than later in the project, changes to which become ever more expensive in terms of rework. 
 
-[Domain-Driven Design](http://www.amazon.co.uk/Domain-driven-Design-Tackling-Complexity-Software/dp/0321125215) has led many developers to rethink their approach to the relationship between software and the data that it works with. Over the last 15 years we have seen a greater move towards a Model-First approach over a Data-First approach. But even with DDD we find that even if we don't commit yet to a database schema we nevertheless find ourselves committing to a domain model that consists of [entities and value objects](https://martinfowler.com/bliki/EvansClassification.html)
+[Domain-Driven Design](http://www.amazon.co.uk/Domain-driven-Design-Tackling-Complexity-Software/dp/0321125215) has led many developers to rethink their approach to the relationship between software and the data that it works with. Over the last 15 years we have seen a move towards a Model-First approach over a Data-First approach. But even with DDD we find that, even if we don't commit yet to a database schema, we nevertheless find ourselves committing to a domain model that consists of [entities and value objects](https://martinfowler.com/bliki/EvansClassification.html) that almost inevitably will be translated directly into a database schema. 
+
+The weakness of both of these approaches - Model-First and Data-First - is that we find ourselves committing to a set of abstract concepts (be it a database table or a domain entity) that we believe represents the reality of the system at a point in the project when our understanding of the domain is still relatively immature. As we work with the domain 
 
 that we must commit **at some point** to a database schema that probably does not best represent what users _will_ find most important or useful once they start working with it.
 
