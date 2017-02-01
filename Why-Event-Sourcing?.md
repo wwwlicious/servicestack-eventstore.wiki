@@ -17,7 +17,7 @@ The **why** of event sourcing is perhaps harder to grasp insofar as it marks a d
 
 With the greater proportion of new LOB applications still being modelled in the 'traditional' state-first way, event sourcing has still to make the kind of landfall on the experience of most developers as Object Oriented Programming did in the mid-90's. That being said, the huge potential benefits of event sourcing warrant consideration for any software team faced with developing a new non-trivial system or refactoring such an existing system.
 
-**Nota bene:** It should also be emphasised that adopting event sourcing is by no means a trivial endeavour, and the stakeholders in the development or refactoring of a system where event sourcing is being considering should be aware of the inevitable trade-offs associated with it.
+> **Nota bene:** It should also be emphasised that adopting event sourcing is by no means a trivial endeavour, and the stakeholders in the development or refactoring of a system where event sourcing is being considering should be aware of the inevitable trade-offs associated with it.
 
 It might be helpful in understanding the potential advantages of event sourcing by looking at the _disadvantages_ that software teams encounter with systems built in the state-first way. 
 
