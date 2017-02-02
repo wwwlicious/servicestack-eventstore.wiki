@@ -54,3 +54,7 @@ One of the consequences of committing to a schema into which the state of the da
 ### Two-Phase Commit ###
 
 (Pending)
+
+### Further Information ###
+
+Greg Young's article on [event sourcing](http://docs.geteventstore.com/introduction/3.9.0/event-sourcing-basics/)
