@@ -31,9 +31,9 @@ The weakness of both of these approaches - Model-First and Data-First - is that 
 
 Event Sourcing, while by no means a panacea, allows us to avoid this kind of premature modelling by delaying the creation of the schema of the data that users will see until the [last responsible moment](http://www.ben-morris.com/lean-developments-last-responsible-moment-should-address-uncertainty-not-justify-procrastination/). Event sourcing focuses on modelling state changes at a much more granular level, that is, at the level of individual events. The model of the data that can be presented to the user (the schema) i.e. the **read model** can be developed separately from modelling events which mutate the state i.e. the **write model**. We effectively decouple the capturing of data from design decisions about _how_ we will represent that data.
 
-As you will see the next section, because events are the first-class citizens of an event sourced system, we can provide a stateful view of the system based on frequently changing requirements and not the pay the price of having built the system around one (most likely only temporary) view of the data.
+As you will see in the next section, because events are the first-class citizens of an event sourced system, we can provide a stateful view of the system based on frequently changing requirements and not the pay the price of having built the system around one (most likely only temporary) view of the data.
 
-You might be thinking that we have gotten into the territory of [Command Query Responsibility Segregation](https://lostechies.com/gabrielschenker/2015/04/07/cqrs-revisited/) and you would not be wrong. CQRS and Event Sourcing work readily together in building a system where the read model and the write model can be designed and developed separately.
+You might be thinking that we have gotten into the territory of [Command Query Responsibility Segregation](https://lostechies.com/gabrielschenker/2015/04/07/cqrs-revisited/) and you would be right. CQRS and Event Sourcing work readily together in building a system where the read model and the write model can be designed and developed separately.
 
 ### Loss of Data in Non-Event-Sourced Systems ###
 
