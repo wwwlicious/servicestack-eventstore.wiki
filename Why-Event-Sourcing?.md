@@ -39,7 +39,7 @@ You might be thinking that we have gotten into the territory of [Command Query R
 
 One of the consequences of committing to a schema into which the state of the data must be projected, is that the system, by necessity, suffers a massive and _on-going_ loss of data. This loss is two-fold:
 
-* **Data that does not fit the schema**. Most systems are capable of capturing much more _types_ of data than are in fact captured. If we have a fixed database schema we tend to throw away data that does not fit that schema. The problem is that we shall  only be able to provide readings **from the point at which a new software update was rolled out** - but not the relevant data that was emitted before the update. 
+* **Data that does not fit the schema**. Most systems are capable of capturing many more _types_ of data than are in fact captured. If we have a fixed database schema we tend to throw away data that does not fit that schema. The problem is that we shall  only be able to provide readings **from the point at which a new software update was rolled out** - but not the relevant data that was emitted before the update. 
 
    With event sourcing [streams are cheap](https://geteventstore.com/blog/20130210/the-cost-of-creating-a-stream/) and we can simply publish as many events to the event store as we want and worry about how to represent them later.  
 
