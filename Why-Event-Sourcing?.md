@@ -39,7 +39,7 @@ You might be thinking that we have gotten into the territory of [Command Query R
 
 One of the consequences of committing to a schema into which the state of the data must be projected, is that the system, by necessity, suffers a massive and _on-going_ loss of data. This loss is two-fold:
 
-* **Data that does not fit the schema**. Most systems are capable of capturing many more _types_ of data than are in fact captured. If we have a fixed database schema we tend to throw away data that does not fit that schema. The problem is that we shall  only be able to provide readings **from the point at which a new software update was rolled out** - but not the relevant data that was emitted before the update. 
+* **Data that does not fit the schema**. Most systems are capable of capturing far more _kinds_ of data than are in fact captured. If we have a fixed database schema we effectively ignore data that does not fit that schema. If, then, at a later point we are asked to change how the state is modelled we need to start capturing the relevant data. The problem is that we shall only be able to provide the new model of the state **from the point at which a new software update was rolled out** - we cannot retroactively show data from the past according to the new model. 
 
    With event sourcing [streams are cheap](https://geteventstore.com/blog/20130210/the-cost-of-creating-a-stream/) and we can simply publish as many events to the event store as we want and worry about how to represent them later.  
 
@@ -49,7 +49,7 @@ One of the consequences of committing to a schema into which the state of the da
  
    Of course, in banking it would be unthinkable that these events would be discarded for the same reasons that [accountants don't use erasers](https://blogs.msdn.microsoft.com/pathelland/2007/06/14/accountants-dont-use-erasers/). However, outside of financial systems, the events that brought about the current state tend to be thrown away. What this means, however, is that we lose the ability to use those events to project the data in a different way in the future. 
 
-   With event sourcing, the state-mutating events that brought about the current state of the system are preserved, meaning that we can effectively replay the history of a certain business entity - like a bank account - and get the state of that entity at a certain period in time. Further, we can create read models that show the state of the system at a certain point in the past.
+   With event sourcing, the state-mutating events that brought about the current state of the system are preserved, meaning that we can effectively replay the history of a certain business entity - like a bank account - and get the state of that entity at a certain period in time. Further, we can create read models that show the state of the system at a specified point in the past that we are interested in.
 
 ### Two-Phase Commit ###
 
